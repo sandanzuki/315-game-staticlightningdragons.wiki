@@ -125,45 +125,52 @@ development and user studies.
 * Each match features two players controlling five units each.
 
 * Prior to the the match proper, each player will be prompted to select four units and an enhanced
-* “player unit”.
+ “player unit”.
 
-* Each unit must be an instance of exactly one of the following classes: Fighter - focused on
-* directly adjacent attacks with considerable force.  Archer - focused on ranged attacks diagonally
-* or from a two tile distance.  Mage - focused on both adjacent and diagonal attacks with increased
-* accuracy.  Healer - focused on healing friendly units, unable to cause damage, still receives
-* damage.
+* Each unit must be an instance of exactly one of the following classes:
+-* Fighter - focused on directly adjacent attacks with considerable force. 
+-* Archer - focused on ranged attacks diagonally or from a two tile distance.
+-* Mage - focused on both adjacent and diagonal attacks with increased accuracy.
+-* Healer - focused on healing friendly units, unable to cause damage, still receives damage.
 
 * During the match proper, each player (beginning with one randomly selected) will take turns moving
-* their whole army by directing the actions of each friendly unit on a variable-sized tile-based
-* map.
+ their whole army by directing the actions of each friendly unit on a variable-sized tile-based
+ map.
 
 ##### Player Phase
 
 The direction of an individual unit is done is performed in two phases, in the following order:
 * Move Phase - the unit may remain stationary or may be moved tile-by-tile up, down, left, or right.
-* This may be performed a limited number of times determined by unit class and the terrain being
-* traversed. The maximum movement distance for each class are: Fighter - 4 tiles Archer - 6 tiles
-* Mage - 5 tiles Healer - 6 tiles
+ This may be performed a limited number of times determined by unit class and the terrain being
+ traversed. The maximum movement distance for each class are:
+-* Fighter - 4 tiles
+-* Archer - 6 tiles
+-* Mage - 5 tiles
+-* Healer - 6 tiles
 
 * Action Phase - the unit may perform an attack action against an enemy unit or optionally end their
-* action phase without performing an attack. Requirements for each class’s attack are as follows
-* (see figure 3):: Fighter - attacks may only be performed against directly adjacent enemy units
-* (up, down, left, or right exactly one tile).  Archer - attacks may be performed against diagonally
-* adjacent enemy units or directly adjacent enemy units at a distance of two tiles.  Mage - attacks
-* may be performed against any (directly or diagonally) adjacent enemy units within a one tile
-* distance.  Healer - no attacks may be performed, but heals may be performed with the same reach as
-* mage attacks.
+ action phase without performing an attack. Requirements for each class’s attack are as follows
+ (see figure 3):
+-* Fighter - attacks may only be performed against directly adjacent enemy units (up, down, left,
+or right exactly one tile). 
+-* Archer - attacks may be performed against diagonally adjacent enemy units or directly adjacent\
+enemy units at a distance of two tiles.
+-* Mage - attacks may be performed against any (directly or diagonally) adjacent enemy units within
+a one tile distance.
+-* Healer - no attacks may be performed, but heals may be performed with the same reach as mage attacks.
 
 Important Attack Considerations:
-* Each attack may succeed, succeed but provoke a counterattack, or miss entirely..  Each successful
-* attack will result in a deduction of a unit’s HP.  When a unit’s HP reaches zero, the unit is
-* removed from play.  The order in which units are directed within a player’s turn is unimportant,
-* but each unit should execute all phases before control is transferred to the next unit.  When all
-* units on a player’s team have performed all necessary actions, control will be transferred to the
-* rival player.  A strict time limit of 30 seconds is given for each player’s turn, with automatic
-* forfeiture of remaining actions should a player exceed their given time limit.  When all of a
-* player’s units have been removed from play, the match is immediately finished, and the player with
-* remaining units is declared the winner.
+* Each attack may succeed, succeed but provoke a counterattack, or miss entirely.
+* Each successful attack will result in a deduction of a unit’s HP.
+* When a unit’s HP reaches zero, the unit is removed from play.
+* The order in which units are directed within a player’s turn is unimportant, but each unit should
+  execute all phases before control is transferred to the next unit.
+* When all units on a player’s team have performed all necessary actions, control will be transferred to the
+ rival player.
+* A strict time limit of 30 seconds is given for each player’s turn, with automatic forfeiture of
+ remaining actions should a player exceed their given time limit.
+* When all of a player’s units have been removed from play, the match is immediately finished, and the
+ player with remaining units is declared the winner.
 
 #### Constitutive rules define how game systems and internals operate, rather than how players
 interact with the game.
@@ -172,8 +179,10 @@ interact with the game.
 
 Each class exists with specific, immutable statistics that determine their effectiveness in battle.
 
-* Fighter - Attack: 29 / Defense: 23 Archer - Attack: 26 / Defense: 23 Mage - Attack: 28 / Defense:
-* 23 Healer - Defense: 23
+* Fighter - Attack: 29 / Defense: 23
+* Archer - Attack: 26 / Defense: 23
+* Mage - Attack: 28 / Defense: 23
+* Healer - Defense: 23
 
 Each non-character unit starts each match with 100 health points (HP) whereas each character unit
 will start with 120 HP.
@@ -182,20 +191,25 @@ will start with 120 HP.
 
 Upon each attack, a random number (0-99 inclusive) determines how the attack is performed
 * For Fighters and Archers, 0-29 is a miss, 30-49 succeeds but provokes a counterattack, and 50-99
-* succeeds without provoking a counterattack.  For Mages, 0-9 is a miss, 10-39 succeeds but provokes
-* a counterattack, and 40-99 succeeds without provoking a counterattack.
+  succeeds without provoking a counterattack.
+* For Mages, 0-9 is a miss, 10-39 succeeds but provokes a counterattack, and 40-99 succeeds
+  without provoking a counterattack.
+
 If the attack succeeds, the following expression is used to determine the damage dealt:
-(friendly_unit.attack_skill - enemy_unit.defense_skill) * (9 - 1d5) where d5 represents a random
-integer between 1-5 inclusive.
+* (friendly_unit.attack_skill - enemy_unit.defense_skill) * (9 - 1d5) where d5 represents a random
+  integer between 1-5 inclusive.
 
 Each unit class is super-effective against one other unit class. When a unit attacks an enemy that
 it is super-effective against, an additional 1d10 damage is inflicted if the attack succeeds. The
 combat triangle is as follows:
-* Fighter is super-effective against Archer.  Archer is super-effective against Mage.  Mage is
-* super-effective against Fighter.  Healer is entirely neutral and cannot attack. The following
-* expression is used to determine health recovered when a heal action is performed by a healer upon
-* a friendly unit: 
-        10 + (1d20).
+* Fighter is super-effective against Archer.
+* Archer is super-effective against Mage.
+* Mage is super-effective against Fighter.
+* Healer is entirely neutral and cannot attack.
+
+The following expression is used to determine health recovered when a heal action is performed
+by a healer upon a friendly unit: 
+* 10 + (1d20).
 
 ##### Countering
 
