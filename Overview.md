@@ -73,7 +73,7 @@ or character of the troupe, and each player can customize this character’s att
 appearance, ability, and weaponry among other options.** In contrast, the other units will retain
 default, preset appearances and abilities and will serve as stock units from which the player can
 choose. Though we do not currently have specific characterizations of these stock units, we do plan
-to create three primary classifications - a warrior, archer, and mage class, each fulfilling the
+to create three primary classifications - a fighter, archer, and mage class, each fulfilling the
 traditional roles of melee, ranged, and magic units and offering particular strategic advantages,
 whether in terms of maneuverability on the grid space or combative strength. In addition, we will
 have a fourth classification that solely functions as healing unit and has no offensive
@@ -118,7 +118,8 @@ These are the rules and mechanics currently intended for this game. The reader m
 be a semi-rigid outline of intentions, subject to change and refactoring after substantive
 development and user studies.
 
-#### Operational rules define how players interact with and experience game systems.
+#### Operational rules 
+> define how players interact with and experience game systems.
 
 * Games are played on a match-by-match basis, without any form of persistence between matches.
 
@@ -128,10 +129,10 @@ development and user studies.
  “player unit”.
 
 * Each unit must be an instance of exactly one of the following classes:
--* Fighter - focused on directly adjacent attacks with considerable force. 
--* Archer - focused on ranged attacks diagonally or from a two tile distance.
--* Mage - focused on both adjacent and diagonal attacks with increased accuracy.
--* Healer - focused on healing friendly units, unable to cause damage, still receives damage.
+ * Fighter - focused on directly adjacent attacks with considerable force. 
+ * Archer - focused on ranged attacks diagonally or from a two tile distance.
+ * Mage - focused on both adjacent and diagonal attacks with increased accuracy.
+ * Healer - focused on healing friendly units, unable to cause damage, still receives damage.
 
 * During the match proper, each player (beginning with one randomly selected) will take turns moving
  their whole army by directing the actions of each friendly unit on a variable-sized tile-based
@@ -143,21 +144,24 @@ The direction of an individual unit is done is performed in two phases, in the f
 * Move Phase - the unit may remain stationary or may be moved tile-by-tile up, down, left, or right.
  This may be performed a limited number of times determined by unit class and the terrain being
  traversed. The maximum movement distance for each class are:
--* Fighter - 4 tiles
--* Archer - 6 tiles
--* Mage - 5 tiles
--* Healer - 6 tiles
+ * Fighter - 4 tiles
+ * Archer - 6 tiles
+ * Mage - 5 tiles
+ * Healer - 6 tiles
 
 * Action Phase - the unit may perform an attack action against an enemy unit or optionally end their
- action phase without performing an attack. Requirements for each class’s attack are as follows
- (see figure 3):
--* Fighter - attacks may only be performed against directly adjacent enemy units (up, down, left,
+ action phase without performing an attack. Requirements for each class’s attack are as follows:
+ * Fighter - attacks may only be performed against directly adjacent enemy units (up, down, left,
 or right exactly one tile). 
--* Archer - attacks may be performed against diagonally adjacent enemy units or directly adjacent\
+ * Archer - attacks may be performed against diagonally adjacent enemy units or directly adjacent
 enemy units at a distance of two tiles.
--* Mage - attacks may be performed against any (directly or diagonally) adjacent enemy units within
+ * Mage - attacks may be performed against any (directly or diagonally) adjacent enemy units within
 a one tile distance.
--* Healer - no attacks may be performed, but heals may be performed with the same reach as mage attacks.
+ * Healer - no attacks may be performed, but heals may be performed with the same reach as mage attacks.
+
+<img src="http://i.imgur.com/Y3yWzRh.png" width="30%" height="30%" />
+<img src="http://i.imgur.com/b0AjYj1.png" width="30%" height="30%" />
+<img src="http://i.imgur.com/N3gZLPk.png" width="30%" height="30%" />
 
 Important Attack Considerations:
 * Each attack may succeed, succeed but provoke a counterattack, or miss entirely.
@@ -172,52 +176,51 @@ Important Attack Considerations:
 * When all of a player’s units have been removed from play, the match is immediately finished, and the
  player with remaining units is declared the winner.
 
-#### Constitutive rules define how game systems and internals operate, rather than how players
-interact with the game.
+#### Constitutive rules 
+> define how game systems and internals operate, rather than how players interact with the game.
 
 ##### Class Stats
 
-Each class exists with specific, immutable statistics that determine their effectiveness in battle.
+* Each class exists with specific, immutable statistics that determine their effectiveness in battle.
 
-* Fighter - Attack: 29 / Defense: 23
-* Archer - Attack: 26 / Defense: 23
-* Mage - Attack: 28 / Defense: 23
-* Healer - Defense: 23
+ * Fighter - Attack: 29 / Defense: 23
+ * Archer - Attack: 26 / Defense: 23
+ * Mage - Attack: 28 / Defense: 23
+ * Healer - Defense: 23
 
-Each non-character unit starts each match with 100 health points (HP) whereas each character unit
+* Each non-character unit starts each match with 100 health points (HP) whereas each character unit
 will start with 120 HP.
 
 ##### Attacking
 
-Upon each attack, a random number (0-99 inclusive) determines how the attack is performed
-* For Fighters and Archers, 0-29 is a miss, 30-49 succeeds but provokes a counterattack, and 50-99
+* Upon each attack, a random number (0-99 inclusive) determines how the attack is performed
+ * For Fighters and Archers, 0-29 is a miss, 30-49 succeeds but provokes a counterattack, and 50-99
   succeeds without provoking a counterattack.
-* For Mages, 0-9 is a miss, 10-39 succeeds but provokes a counterattack, and 40-99 succeeds
+ * For Mages, 0-9 is a miss, 10-39 succeeds but provokes a counterattack, and 40-99 succeeds
   without provoking a counterattack.
 
-If the attack succeeds, the following expression is used to determine the damage dealt:
-* (friendly_unit.attack_skill - enemy_unit.defense_skill) * (9 - 1d5) where d5 represents a random
-  integer between 1-5 inclusive.
+* If the attack succeeds, the following expression is used to determine the damage dealt:
+`(friendly_unit.attack_skill - enemy_unit.defense_skill) * (9 - 1d5)`,
+where d5 represents a random integer between 1-5 inclusive.
 
-Each unit class is super-effective against one other unit class. When a unit attacks an enemy that
+* Each unit class is super-effective against one other unit class. When a unit attacks an enemy that
 it is super-effective against, an additional 1d10 damage is inflicted if the attack succeeds. The
 combat triangle is as follows:
-* Fighter is super-effective against Archer.
-* Archer is super-effective against Mage.
-* Mage is super-effective against Fighter.
-* Healer is entirely neutral and cannot attack.
+ * Fighter is super-effective against Archer.
+ * Archer is super-effective against Mage.
+ * Mage is super-effective against Fighter.
+ * Healer is entirely neutral and cannot attack.
 
-The following expression is used to determine health recovered when a heal action is performed
-by a healer upon a friendly unit: 
-* 10 + (1d20).
+* The following expression is used to determine health recovered when a heal action is performed
+by a healer upon a friendly unit: `10 + (1d20)`
 
 ##### Countering
 
-Counterattack damage is calculated the same as standard damage, but halved.
+* Counterattack damage is calculated the same as standard damage, but halved.
 
-Even if a unit is allowed to counterattack, they must be within attack range.
+* Even if a unit is allowed to counterattack, they must be within attack range.
 
-Counterattacks, if applicable, are performed automatically without player input.
+* Counterattacks, if applicable, are performed automatically without player input.
 
 ## User Interface and Experience
 
@@ -234,9 +237,8 @@ Overall, we expect our game to sufficiently entertain and provide a rich, comple
 high replay value, all the while retaining fairly simple mechanics and ideas that allow anyone to
 have an enjoyable experience.	
 
-## References (for images)
+## Sources / Disclaimer
 
-1. Miyazaki, H. Howl’s Moving Castle. Studio Ghibli. 2004.  2. Otomo, K. Steamboy. Sunrise. 2004.
-3. Kitase, Y. Final Fantasy VIII. Square Enix. 1999.  4. Kaneda, T. Nishimura, K. Fire Emblem: Rekka
-no Ken. Intelligent Systems. 2003.  5. Maeda, K., Yokota, G. Fire Emblem: Awakening. Intelligent
-Systems. 2012.
+For lightweight prototyping, we are pulling sprites and map tiles from a variety of sources; most 
+notably [Fire Emblem](http://fireemblem.nintendo.com/): Awakening for the sprites of the archer, 
+fighter, and mage.
