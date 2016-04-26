@@ -10,4 +10,4 @@
 * Alex Phelan (@phelangood72)
 
 ---
-Casualty Count: 2 phones, 3 servers, 2 programmers scarred for life.
+Casualty Count: 2 phones, 3 servers, 3 programmers scarred for life.
